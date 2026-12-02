@@ -1,4 +1,22 @@
-import React,{useEffect,useState} from 'react';import {Link,useParams,useNavigate} from 'react-router-dom';import {FileText,FolderKanban,Building2,Users,Plus,Search,Download,ExternalLink,Check, X,MapPin,CalendarDays,Filter,Newspaper,ChevronLeft,ChevronRight,Globe,Edit3,Trash2,Eye,Image as ImageIcon,BookOpen,LayoutDashboard,ShieldCheck,RefreshCw,Save,CheckSquare} from 'lucide-react';import {MapContainer,TileLayer,Marker,Popup} from 'react-leaflet';import 'leaflet/dist/leaflet.css';import api,{publicApi} from '../api';import {northCentralLgas} from '../data/northCentralLgas';import {useAuth} from '../context/Auth';import {Stat,Empty,SectionTitle} from '../components/Widgets';import RichTextEditor from '../components/RichTextEditor';
+import React,{useEffect,useState} from 'react';import {Link,useParams,useNavigate} from 'react-router-dom';import {FileText,FolderKanban,Building2,Users,Plus,Search,Download,ExternalLink,Check, X,MapPin,CalendarDays,Filter,Newspaper,ChevronLeft,ChevronRight,Globe,Edit3,Trash2,Eye,Image as ImageIcon,BookOpen,LayoutDashboard,ShieldCheck,RefreshCw,Save,CheckSquare} from 'lucide-react';
+import {MapContainer,TileLayer,Marker,Popup} from 'react-leaflet';import 'leaflet/dist/leaflet.css';import api,{publicApi} from '../api';import {northCentralLgas} from '../data/northCentralLgas';import {useAuth} from '../context/Auth';import {Stat,Empty,SectionTitle} from '../components/Widgets';import RichTextEditor from '../components/RichTextEditor';
+import L from 'leaflet';
+
+import markerIcon from 'leaflet/dist/images/marker-icon.png';
+import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
+import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+
+import 'leaflet/dist/leaflet.css';
+
+delete L.Icon.Default.prototype._getIconUrl;
+
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: markerIcon2x,
+  iconUrl: markerIcon,
+  shadowUrl: markerShadow,
+});
+
+
 const themes=['Conflict Prevention','Peacebuilding','Early Warning','Mediation','Community Dialogue','Women, Peace and Security','Youth, Peace and Security','Human Rights','Reconciliation','Social Cohesion'];
 function date(v){return v?new Date(v).toLocaleDateString():''}function evidenceUrl(file){const base=(api.defaults.baseURL||'http://localhost:5000/api').replace('/api','');const name=file?.storedName||file?.filename||'';return name?`${base}/uploads/${encodeURIComponent(name)}`:'#'}function Err({value}){return value?<div className="alert">{value}</div>:null}
 export function HomePage(){
